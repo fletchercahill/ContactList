@@ -105,12 +105,63 @@ public class ContactList {
         System.out.println("8. Search By Phone Number");
         System.out.println("0. Exit");
         Scanner scan = new Scanner(System.in);
-        String input = "";
-        while(!input.equals("0")){
-            input = scan.nextLine();
-            if (input.equals("1")){
-                System.out.println("Enter a name: ");
-                addContact(scan.next);
+        int input = -1;
+        while(input != 0){
+            input = scan.nextInt();
+            scan.nextLine();
+            if (input == 1){
+                System.out.println("Select a type of contact to add:");
+                System.out.println("1. Student");
+                System.out.println("2. Athlete");
+                int num = scan.nextInt();
+                scan.nextLine();
+                if (num == 1){
+                    System.out.println("Please fill in the following information.");
+                    System.out.println("First Name: ");
+                    String firstName = scan.nextLine();
+                    System.out.println("Last Name: ");
+                    String lastName = scan.nextLine();
+                    System.out.println("Phone Number: ");
+                    String phoneNumber = scan.nextLine();
+                    System.out.println("Grade: ");
+                    int grade = scan.nextInt();
+                    scan.nextLine();
+                    Person p = new Student(firstName, lastName, phoneNumber, grade);
+                    contacts.add(p);
+                }
+                else{
+                    System.out.println("Please fill in the following information.");
+                    System.out.println("First Name: ");
+                    String firstName = scan.nextLine();
+                    System.out.println("Last Name: ");
+                    String lastName = scan.nextLine();
+                    System.out.println("Phone Number: ");
+                    String phoneNumber = scan.nextLine();
+                    System.out.println("Sport: ");
+                    String sport = scan.nextLine();
+                    Person p = new Athlete (firstName, lastName, phoneNumber, sport);
+                    contacts.add(p);
+                }
+            }
+            else if (input == 2){
+                sort(1);
+                listStudents();
+            }
+            else if (input == 3){
+                sort(2);
+                listStudents();
+            }
+            else if (input == 4){
+                sort(3);
+                listStudents();
+            }
+            else if (input == 5){
+                listStudents();
+            }
+            else if (input == 6){
+                System.out.println("Enter a name:");
+                String currentName = scan.nextLine();
+                searchByFirstName(currentName);
             }
         }
 
