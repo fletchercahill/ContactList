@@ -1,4 +1,5 @@
 public class Student extends Person{
+    // Sub class of person, unique attribute is grade
     private int grade;
     public Student(String firstName, String lastName, String phoneNumber, int grade) {
         super(firstName, lastName, phoneNumber);
